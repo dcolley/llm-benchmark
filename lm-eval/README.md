@@ -55,6 +55,18 @@ MODEL_ID=qwen3.8-27b-nvfp4-mtp OUT_DIR=./results/r0b0tlab-qwen3.8-27b-nvfp4-mtp-
 
 Comparison: [`results/QWEN3.8_27B_QUANT_REPORT.md`](results/QWEN3.8_27B_QUANT_REPORT.md).
 
+## Qwen4-35B-A3B and Inkling 2 Mini (generic runner)
+
+Same `mmlu_llama_ds4` task and settings as the Qwen3.8-27B runs, via the generic runner:
+
+```bash
+BASE_URL=http://<host>:8000 MODEL_ID=qwen4-35b-a3b OUT_DIR=results/qwen4-35b-a3b-nvfp4-sglang ./scripts/run_mmlu_llama_ds4_generic.sh
+# Inkling needs a larger token budget and reasoning_effort none (see its recipe notes), and a --limit 50 subset
+./scripts/score_mmlu_ds4_samples.py results/<run>/<model> --limit 50     # score the first N per subject from samples
+```
+
+Report: [`results/QWEN4_INKLING_VS_QWEN38_27B_REPORT.md`](results/QWEN4_INKLING_VS_QWEN38_27B_REPORT.md) - Qwen4 **82.1%** (full), Inkling **86.84%** (50/subject).
+
 ## Ornith-1.5-35B-A3B-NVFP4 (local vLLM)
 
 Serve from [`../vllm/recipes/ornith-1.5-35b-a3b-nvfp4/`](../vllm/recipes/ornith-1.5-35b-a3b-nvfp4/), then:
