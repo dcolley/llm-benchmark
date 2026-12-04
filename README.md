@@ -10,6 +10,13 @@ Host and Docker launch recipes for DGX Spark live under [`sglang/recipes/`](sgla
 |--------|--------|
 | [`ling-3.0-flash-int4/`](sglang/recipes/ling-3.0-flash-int4/) | Ling-3.0-flash INT4 (SGLang Docker; preferred on Spark; thinking + 262K + NEXTN) |
 | [`radixark-qwen3.8-27b-nvfp4-bf16-lmhead/`](sglang/recipes/radixark-qwen3.8-27b-nvfp4-bf16-lmhead/) | Qwen3.8-27B NVFP4, BF16 `lm_head` (SGLang; MTP; Spark 0.80 mem) |
+| [`radixark-qwen4-35b-a3b-nvfp4/`](sglang/recipes/radixark-qwen4-35b-a3b-nvfp4/) | Qwen4-35B-A3B NVFP4 (SGLang; DFlash2 or MTP; 262K; Spark 0.65 mem) |
+
+## TensorFold notes
+
+| Recipe | Notes |
+|--------|--------|
+| [`inkling-2-mini/`](tensorfold/recipes/inkling-2-mini/) | Inkling 2 Mini on TensorFold: how it was benchmarked (endpoint only) |
 
 ## ds4 recipes (DeepSeek-V4 on one Spark)
 
@@ -59,7 +66,8 @@ source ~/llm-benchmark/lm-eval/bin/activate
 | [`lm-eval/results/fuse-1-lite/`](lm-eval/results/fuse-1-lite/) | `Akahsizrr/fuse-1-Lite` on `192.168.10.199:8000` — [MMLU report](lm-eval/results/fuse-1-lite/MMLU_LLAMA_REPORT.md) |
 | [`lm-eval/results/nemotron-puzzle/`](lm-eval/results/nemotron-puzzle/) | Nemotron Puzzle vs Qwen comparison |
 | [`lm-eval/results/QWEN3.8_27B_QUANT_REPORT.md`](lm-eval/results/QWEN3.8_27B_QUANT_REPORT.md) | Qwen3.8-27B FP8 vs NVFP4 vs GGUF Q8 — FP8 **84.48%** |
+| [`lm-eval/results/QWEN4_INKLING_VS_QWEN38_27B_REPORT.md`](lm-eval/results/QWEN4_INKLING_VS_QWEN38_27B_REPORT.md) | Qwen4-35B-A3B (**82.1%**, full) and Inkling 2 Mini (**86.84%**, 50/subject) vs Qwen3.8-27B, with throughput |
 | [`lm-eval/results/ornith-1.5-35b-a3b-nvfp4/`](lm-eval/results/ornith-1.5-35b-a3b-nvfp4/) | Ornith-1.5-35B-A3B NVFP4 on local vLLM — [MMLU report](lm-eval/results/ornith-1.5-35b-a3b-nvfp4/MMLU_LLAMA_REPORT.md) (**82.12%**) |
 | [`lm-eval/results/deepseek-v4-flash-0731/`](lm-eval/results/deepseek-v4-flash-0731/) | DeepSeek-V4-Flash-0731 on local ds4 — [MMLU report](lm-eval/results/deepseek-v4-flash-0731/MMLU_LLAMA_REPORT.md) (**82.55%**) |
 
-Runners: [`lm-eval/scripts/run_mmlu_llama_ling_int4.sh`](lm-eval/scripts/run_mmlu_llama_ling_int4.sh), [`lm-eval/scripts/run_mmlu_llama_remote.sh`](lm-eval/scripts/run_mmlu_llama_remote.sh), [`lm-eval/scripts/run_mmlu_llama_qwen38_27b_fp8.sh`](lm-eval/scripts/run_mmlu_llama_qwen38_27b_fp8.sh), [`lm-eval/scripts/run_mmlu_llama_ornith.sh`](lm-eval/scripts/run_mmlu_llama_ornith.sh), [`lm-eval/scripts/run_mmlu_llama_deepseek_v4_flash.sh`](lm-eval/scripts/run_mmlu_llama_deepseek_v4_flash.sh). Watchdogs: `mmlu_watchdog_ling_int4.sh`, `mmlu_watchdog_remote.sh`, `mmlu_watchdog_ornith.sh`, `mmlu_watchdog_deepseek_v4_flash.sh`.
+Runners: [`lm-eval/scripts/run_mmlu_llama_ds4_generic.sh`](lm-eval/scripts/run_mmlu_llama_ds4_generic.sh) (any model, same settings as the Qwen3.8-27B runs), [`lm-eval/scripts/run_mmlu_llama_ling_int4.sh`](lm-eval/scripts/run_mmlu_llama_ling_int4.sh), [`lm-eval/scripts/run_mmlu_llama_remote.sh`](lm-eval/scripts/run_mmlu_llama_remote.sh), [`lm-eval/scripts/run_mmlu_llama_qwen38_27b_fp8.sh`](lm-eval/scripts/run_mmlu_llama_qwen38_27b_fp8.sh), [`lm-eval/scripts/run_mmlu_llama_ornith.sh`](lm-eval/scripts/run_mmlu_llama_ornith.sh), [`lm-eval/scripts/run_mmlu_llama_deepseek_v4_flash.sh`](lm-eval/scripts/run_mmlu_llama_deepseek_v4_flash.sh). Watchdogs: `mmlu_watchdog_ling_int4.sh`, `mmlu_watchdog_remote.sh`, `mmlu_watchdog_ornith.sh`, `mmlu_watchdog_deepseek_v4_flash.sh`.

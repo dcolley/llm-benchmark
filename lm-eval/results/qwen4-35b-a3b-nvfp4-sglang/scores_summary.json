@@ -1,0 +1,98 @@
+{
+ "qwen4_full": {
+  "ALL": {
+   "n": 14042,
+   "acc": 82.1,
+   "stderr": 0.32,
+   "invalid": 160
+  },
+  "humanities": {
+   "n": 4705,
+   "acc": 76.0,
+   "stderr": 0.62,
+   "invalid": 45
+  },
+  "other": {
+   "n": 3107,
+   "acc": 85.19,
+   "stderr": 0.64,
+   "invalid": 26
+  },
+  "social_sciences": {
+   "n": 3077,
+   "acc": 88.59,
+   "stderr": 0.57,
+   "invalid": 29
+  },
+  "stem": {
+   "n": 3153,
+   "acc": 81.83,
+   "stderr": 0.69,
+   "invalid": 60
+  }
+ },
+ "qwen4_first50": {
+  "ALL": {
+   "n": 2850,
+   "acc": 82.28,
+   "stderr": 0.72,
+   "invalid": 29
+  },
+  "humanities": {
+   "n": 650,
+   "acc": 80.92,
+   "stderr": 1.54,
+   "invalid": 5
+  },
+  "other": {
+   "n": 650,
+   "acc": 82.62,
+   "stderr": 1.49,
+   "invalid": 6
+  },
+  "social_sciences": {
+   "n": 600,
+   "acc": 85.67,
+   "stderr": 1.43,
+   "invalid": 7
+  },
+  "stem": {
+   "n": 950,
+   "acc": 80.84,
+   "stderr": 1.28,
+   "invalid": 11
+  }
+ },
+ "inkling_first50": {
+  "ALL": {
+   "n": 2850,
+   "acc": 86.84,
+   "stderr": 0.63,
+   "invalid": 154
+  },
+  "humanities": {
+   "n": 650,
+   "acc": 83.38,
+   "stderr": 1.46,
+   "invalid": 52
+  },
+  "other": {
+   "n": 650,
+   "acc": 84.62,
+   "stderr": 1.42,
+   "invalid": 26
+  },
+  "social_sciences": {
+   "n": 600,
+   "acc": 88.17,
+   "stderr": 1.32,
+   "invalid": 21
+  },
+  "stem": {
+   "n": 950,
+   "acc": 89.89,
+   "stderr": 0.98,
+   "invalid": 55
+  }
+ }
+}
